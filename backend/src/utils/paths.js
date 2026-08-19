@@ -25,6 +25,8 @@ function ensureDir(dirPath) {
 
 /**
  * Initialize required runtime directories (uploads, logs).
+ * In production the filesystem may be ephemeral (Render) so we treat
+ * directory creation failures as non-fatal warnings instead of hard crashes.
  */
 function initRuntimeDirs() {
   try {
@@ -34,6 +36,10 @@ function initRuntimeDirs() {
     ensureDir(logsDir);
     return { uploadsDir, logsDir };
   } catch (error) {
+    if (process.env.NODE_ENV === 'production') {
+      console.warn('Warning: Could not initialize runtime directories (non-fatal in production):', error.message);
+      return {};
+    }
     console.error('Failed to initialize runtime directories:', error);
     throw error;
   }

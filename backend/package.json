@@ -11,7 +11,10 @@
     "db:seed": "node prisma/seed.js",
     "db:generate": "prisma generate",
     "db:studio": "prisma studio",
-    "build": "npm ci && npx prisma generate"
+    "build": "npm ci && npx prisma generate && npx prisma migrate deploy"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   },
   "prisma": {
     "seed": "node prisma/seed.js"

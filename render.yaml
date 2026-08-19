@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: mhms-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm run build
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Render injects PORT automatically
+
+      # -- Set these in the Render dashboard -> Environment tab -----------------
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: PRODUCTION_CLIENT_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

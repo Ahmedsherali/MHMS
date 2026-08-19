@@ -23,8 +23,12 @@ const HOST = process.env.HOST || '0.0.0.0';
 try {
   initRuntimeDirs();
 } catch (error) {
-  console.error('Failed to initialize runtime directories on startup:', error);
-  process.exit(1);
+  if (process.env.NODE_ENV === 'production') {
+    console.warn('Warning: initRuntimeDirs failed in production (non-fatal):', error.message);
+  } else {
+    console.error('Failed to initialize runtime directories on startup:', error);
+    process.exit(1);
+  }
 }
 
 app.use(cors(getCorsOptions()));
